@@ -97,6 +97,9 @@ Compatible and tested with Twenty v2.59.3 (OpenAPI from `/rest/open-api/core` an
 
 ## Version history
 
+#### v0.0.7
+Omit empty optional query/body strings so Find Many works without a filter (avoids Twenty `and()` 400)
+
 #### v0.0.6
 Updated OpenAPI to Twenty v2.59.3 (core + metadata)
 
