@@ -1,8 +1,8 @@
 import {
 	IDataObject,
 	IExecuteFunctions,
-	IRequestOptions,
 	IHttpRequestMethods,
+	IHttpRequestOptions,
 	NodeApiError,
 	NodeOperationError,
 } from 'n8n-workflow';
@@ -21,11 +21,11 @@ export async function twentyApiRequest(
 		throw new NodeOperationError(this.getNode(), 'No credentials returned!');
 	}
 
-	const options: IRequestOptions = {
+	const options: IHttpRequestOptions = {
 		method,
 		body,
 		qs,
-		uri: `${credentials.domain}${path}${endpoint}`,
+		url: `${credentials.domain}${path}${endpoint}`,
 		json: true,
 	};
 
@@ -38,7 +38,7 @@ export async function twentyApiRequest(
 	}
 
 	try {
-		return await this.helpers.requestWithAuthentication.call(this, 'twentyApi', options);
+		return await this.helpers.httpRequestWithAuthentication.call(this, 'twentyApi', options);
 	} catch (error) {
 		throw new NodeApiError(this.getNode(), error);
 	}

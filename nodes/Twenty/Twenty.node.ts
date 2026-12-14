@@ -71,5 +71,6 @@ export class Twenty implements INodeType {
 		},
 
 		properties: properties,
+		usableAsTool: true,
 	};
 }

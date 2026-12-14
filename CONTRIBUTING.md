@@ -57,5 +57,5 @@ npm run build
 
 ```sh
 cd ~/.n8n/custom/
-pnpm link ${N8N_NODES_TWENTY FOLDER}
+npm link ${N8N_NODES_TWENTY FOLDER}
 ```

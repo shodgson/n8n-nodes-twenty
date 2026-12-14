@@ -8,6 +8,8 @@ import {
 export class TwentyApi implements ICredentialType {
 	name = 'twentyApi';
 	displayName = 'Twenty API';
+	icon = 'file:twenty.svg' as const;
+	documentationUrl = 'https://github.com/shodgson/n8n-nodes-twenty';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API key',
