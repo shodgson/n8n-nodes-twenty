@@ -2,15 +2,14 @@ import {
 	INodeProperties,
 	INodeType,
 	INodeTypeDescription,
+	NodeConnectionTypes,
 } from 'n8n-workflow';
-import { N8NPropertiesBuilder, N8NPropertiesBuilderConfig } from '@devlikeapro/n8n-openapi-node';
-import * as doc from './twenty-v2.59.3-openapi.json';
+import generatedProperties from './properties.generated.json';
 
-const config: N8NPropertiesBuilderConfig = {};
-const parser = new N8NPropertiesBuilder(doc, config);
+const credentialName = 'twentyApi';
 
 /**
- * OpenAPI-generated fields always send `={{ $value }}`, so blank optional
+ * The OpenAPI-generated fields always send `={{ $value }}`, so blank optional
  * strings become `filter=` / `order_by=` / etc. Twenty then wraps an empty
  * filter as `and()` and returns 400. Omit empty optional strings instead.
  */
@@ -39,14 +38,16 @@ function omitEmptyOptionalStrings(properties: INodeProperties[]): INodePropertie
 	});
 }
 
-const properties = omitEmptyOptionalStrings(parser.build());
-const credentialName = 'twentyApi';
+const properties = omitEmptyOptionalStrings(generatedProperties as INodeProperties[]);
 
 export class Twenty implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'TwentyDEV',
 		name: 'twenty',
-		icon: 'file:twenty.svg',
+		icon: {
+			light: 'file:twenty.svg',
+			dark: 'file:twenty.dark.svg',
+		},
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -54,8 +55,8 @@ export class Twenty implements INodeType {
 		defaults: {
 			name: 'Twenty',
 		},
-		inputs: ['main'],
-		outputs: ['main'],
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: credentialName,

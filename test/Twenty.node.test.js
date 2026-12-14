@@ -1,7 +1,7 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert/strict');
 const { Expression } = require('n8n-workflow');
-const { Twenty } = require('../../dist/nodes/Twenty/Twenty.node.js');
+const { Twenty } = require('../dist/nodes/Twenty/Twenty.node.js');
 
 /**
  * Mimic how RoutingNode resolves routing.send.value:

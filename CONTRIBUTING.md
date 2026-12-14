@@ -39,13 +39,15 @@ jq 'walk(if type == "object" and has("enum") then .enum |= sort else . end)' src
 ```
 
 
-4. Generate docs
+4. Generate the node properties
 ```sh
+# Put the merged OpenAPI document at openapi/twenty-v2.59.3-openapi.json
 npm run generate
-# Follow guide to create files in src/output/
 ```
 
-Copy src/output/ files to n8n node. Keep GenericFunctions and the top of Twenty.node.ts
+This rewrites `nodes/Twenty/properties.generated.json`, which is committed so the
+published package has no runtime dependency on `@devlikeapro/n8n-openapi-node`.
+Keep `GenericFunctions.ts` and the top of `Twenty.node.ts`.
 
 5. Build the node
 ```sh

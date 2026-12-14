@@ -1,12 +1,12 @@
 {
   "name": "n8n-nodes-twenty",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "n8n node to call Twenty CRM's API",
   "keywords": [
     "n8n-community-node-package"
   ],
   "license": "MIT",
-  "homepage": "",
+  "homepage": "https://github.com/shodgson/n8n-nodes-twenty",
   "author": {
     "name": "S Hodgson",
     "email": "steven@hodgolabs.com"
@@ -24,9 +24,10 @@
     "build:watch": "tsc --watch",
     "dev": "n8n-node dev",
     "format": "prettier nodes credentials --write",
+    "generate": "node scripts/generate-properties.mjs",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
-    "test": "npm run build && node --test nodes/Twenty/Twenty.node.test.js",
+    "test": "npm run build && node --test test/Twenty.node.test.js",
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },
@@ -44,6 +45,7 @@
     ]
   },
   "devDependencies": {
+    "@devlikeapro/n8n-openapi-node": "^0.1.4",
     "@n8n/node-cli": "0.23.0",
     "eslint": "9.32.0",
     "n8n-workflow": "*",
@@ -53,8 +55,5 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
-  },
-  "dependencies": {
-    "@devlikeapro/n8n-openapi-node": "^0.1.4"
   }
 }
