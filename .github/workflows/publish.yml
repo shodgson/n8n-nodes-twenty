@@ -79,8 +79,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           # npm >= 11.5 is required for OIDC Trusted Publishing.
+          # Do not set registry-url here: setup-node then writes
+          # `_authToken=${NODE_AUTH_TOKEN}` to .npmrc, which breaks the
+          # OIDC path when no token secret is configured.
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org/'
           cache: 'npm'
 
       - name: Install dependencies
