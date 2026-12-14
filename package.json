@@ -50,7 +50,8 @@
     "gulp": "^4.0.2",
     "n8n-workflow": "*",
     "prettier": "^3.3.2",
-    "typescript": "^5.5.3"
+    "typescript": "^5.5.3",
+    "@n8n/node-cli": "0.23.0"
   },
   "peerDependencies": {
     "n8n-workflow": "*"
